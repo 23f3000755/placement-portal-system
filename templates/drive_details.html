@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drive Details - Placement Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+
+                <div class="card">
+                    <div class="card-header bg-info text-white">
+                        <h4>{{ drive.drive_name }}</h4>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-bordered">
+                            <tr><th>Job Title</th><td>{{ drive.job_title }}</td></tr>
+                            <tr><th>Company</th><td>{{ drive.company.company_name }}</td></tr>
+                            <tr><th>Description</th><td>{{ drive.description }}</td></tr>
+                            <tr><th>Salary</th><td>{{ drive.salary }}</td></tr>
+                            <tr><th>Location</th><td>{{ drive.location }}</td></tr>
+                            <tr><th>Eligibility</th><td>{{ drive.eligibility }}</td></tr>
+                            <tr><th>Deadline</th><td>{{ drive.deadline }}</td></tr>
+                            <tr><th>Status</th><td>{{ drive.status }}</td></tr>
+                        </table>
+
+                        {% if this_user.type == "student" %}
+                            {% if already_applied %}
+                            <div class="alert alert-warning">You have already applied for this drive.</div>
+                            {% else %}
+                                {% if drive.status == "Approved" %}
+                                <a href="/apply_drive/{{ drive.id }}" class="btn btn-success">Apply Now</a>
+                                {% else %}
+                                <div class="alert alert-secondary">This drive is not accepting applications currently.</div>
+                                {% endif %}
+                            {% endif %}
+                        {% endif %}
+
+                        <a href="javascript:history.back()" class="btn btn-secondary mt-2">Go Back</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

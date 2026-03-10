@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Placement Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body class="bg-light p-3">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">Placement Portal - Student</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#studentNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="studentNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <span class="navbar-text text-white me-3">Welcome, {{ this_user.username }}!</span>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/edit_profile" class="nav-link">Edit Profile</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/student_history" class="nav-link">History</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/logout" class="btn btn-outline-danger btn-sm ms-2">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="container">
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <div class="container">
+
+        <!-- Companies Section -->
+        <div class="card p-3 mb-3">
+            <h5>Registered Companies</h5>
+            <table class="table table-bordered table-striped mt-2">
+                <thead class="table-light">
+                    <tr>
+                        <th>Sr</th>
+                        <th>Company Name</th>
+                        <th>Website</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in companies %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ c.company_name }}</td>
+                        <td>{{ c.website }}</td>
+                        <td>
+                            <a href="/company_details/{{ c.id }}" class="btn btn-primary btn-sm">View Details</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    {% if not companies %}
+                    <tr><td colspan="4" class="text-center text-muted">No companies registered yet.</td></tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Current Approved Drives -->
+        <div class="card p-3 mb-3">
+            <h5>Current Placement Drives</h5>
+            <table class="table table-bordered table-striped mt-2">
+                <thead class="table-light">
+                    <tr>
+                        <th>Sr</th>
+                        <th>Drive Name</th>
+                        <th>Company</th>
+                        <th>Job Title</th>
+                        <th>Deadline</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for d in approved_drives %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ d.drive_name }}</td>
+                        <td>{{ d.company.company_name }}</td>
+                        <td>{{ d.job_title }}</td>
+                        <td>{{ d.deadline }}</td>
+                        <td>
+                            <a href="/drive_details/{{ d.id }}" class="btn btn-info btn-sm">View Details</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    {% if not approved_drives %}
+                    <tr><td colspan="6" class="text-center text-muted">No placement drives available right now.</td></tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- My Applications -->
+        <div class="card p-3 mb-3">
+            <h5>My Applications</h5>
+            <table class="table table-bordered table-striped mt-2">
+                <thead class="table-light">
+                    <tr>
+                        <th>Sr</th>
+                        <th>Drive Name</th>
+                        <th>Company</th>
+                        <th>Date Applied</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for a in my_applications %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ a.drive.drive_name }}</td>
+                        <td>{{ a.drive.company.company_name }}</td>
+                        <td>{{ a.date_applied }}</td>
+                        <td>
+                            {% if a.status == "Applied" %}
+                            <span class="badge bg-primary">{{ a.status }}</span>
+                            {% elif a.status == "Shortlisted" %}
+                            <span class="badge bg-info">{{ a.status }}</span>
+                            {% elif a.status == "Selected" %}
+                            <span class="badge bg-success">{{ a.status }}</span>
+                            {% elif a.status == "Rejected" %}
+                            <span class="badge bg-danger">{{ a.status }}</span>
+                            {% else %}
+                            <span class="badge bg-secondary">{{ a.status }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    {% if not my_applications %}
+                    <tr><td colspan="5" class="text-center text-muted">You haven't applied to any drives yet.</td></tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</body>
+</html>
