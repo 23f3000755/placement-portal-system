@@ -1,6 +1,6 @@
 from flask import Flask, render_template, redirect, request, url_for, flash, session, get_flashed_messages
 from flask import current_app as app
-from sqlalchemy import or_, and_
+from sqlalchemy import or_
 from .models import *
 from .database import db
 from datetime import datetime
@@ -168,7 +168,7 @@ def admin_dash():
         blacklisted_students = Student.query.join(User).filter(User.blocked == True).all()
         blacklisted_companies = Company.query.join(User).filter(User.blocked == True).all()
         approved_drives = Drive.query.filter_by(status="Approved").all()
-        closed_drives = Drive.query.filter_by(status="Closed").all()
+        closed_drives = Drive.query.filter(Drive.status.in_(["Closed","Cancelled"])).all()
         all_applications = Application.query.all()
     #handling the search feature
     else:
@@ -188,7 +188,7 @@ def admin_dash():
         blacklisted_students = Student.query.join(User).filter(User.blocked == True).all()
         blacklisted_companies = Company.query.join(User).filter(User.blocked == True).all()
         approved_drives = Drive.query.filter_by(status="Approved").all()
-        closed_drives = Drive.query.filter_by(status="Closed").all()
+        closed_drives = Drive.query.filter(Drive.status.in_(["Closed","Cancelled"])).all()
         all_applications = Application.query.all()
 
     #stats for dashboard cards
